@@ -1,6 +1,6 @@
 # progress-graph
 
-Drawing code for the interactive progress graph that the `progress-graph` Claude skill posts in chat: one numbered panel per task, one block per step, with filters, a look-back slider and a link to each task.
+Drawing code for the interactive progress graph that the `progress-graph` Claude skill posts in chat: a compact list with one line per task (name, a thin bar with one block per step, steps done, what is happening now, a link), with filters, a look-back slider, and rows that open to show what comes next, what the task waits for and each step.
 
 It was first kept in [nijaba/TaskMenu](https://github.com/nijaba/TaskMenu) (commit 883f255) and moved here so it can change on its own.
 
@@ -18,7 +18,7 @@ s.src='https://cdn.jsdelivr.net/gh/nijaba/progress-graph@<commit>/progress-graph
 document.body.append(s)}</script>
 ```
 
-The data format is described at the top of `progress-graph.js`. Step states: `d` done, `n` in progress, `y` needs you, `t` to do. The page must define the host's CSS variables (`--text-primary`, `--border`, `--surface-1`, …).
+The data format is described at the top of `progress-graph.js`. Step states: `d` done, `n` in progress, `y` needs you, `t` to do. `#g` must be a block with a definite width (it sizes its layout from its own width). The page must define the host's CSS variables (`--text-primary`, `--border`, `--surface-1`, …).
 
 The file holds no task data: keep all of it in `window.PG`.
 
